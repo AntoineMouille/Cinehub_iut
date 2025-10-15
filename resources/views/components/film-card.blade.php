@@ -1,0 +1,21 @@
+@props(['film'])
+
+{{-- Ce composant attend de recevoir une variable nommée $film --}}
+<div class="border rounded-lg shadow-md p-4 bg-white">
+    <h3 class="text-xl font-bold mb-2">{{ $film->titre }}</h3>
+
+    <div class="text-sm text-gray-600 mb-3">
+        <p>Sortie le : {{ $film->date_sortie->format('d/m/Y') }}</p>
+        <p>Durée : {{ $film->duree }} minutes</p>
+    </div>
+
+    <div class="mb-3">
+        <span class="inline-block bg-yellow-400 text-white px-2 py-1 rounded-full text-xs font-semibold">
+            Note : {{ $film->note }} / 5
+        </span>
+    </div>
+
+    <p class="text-gray-700 text-sm">
+        {{ $film->synopsis }}
+    </p>
+</div>
