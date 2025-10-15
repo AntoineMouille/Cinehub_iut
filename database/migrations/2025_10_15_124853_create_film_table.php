@@ -19,7 +19,6 @@ return new class extends Migration
             $table->integer('duree'); // durée en minutes
             $table->float('note', 2,1)->default(0); // note moyenne entre 0 et 5/ Au max 2 chiffres et 1 chiffre apres la virgule
             $table->timestamps();
-
         });
     }
 

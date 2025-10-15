@@ -17,6 +17,8 @@ class Film extends Model
         'synopsis',
         'duree',
         'note',
+        'created_at',
+        'updated_at',
     ];
 
     protected $casts = [
