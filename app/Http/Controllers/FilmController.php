@@ -13,7 +13,7 @@ class FilmController extends Controller
     {
         $searchFromInput = $request->input('search');
         $searchFromCookie = $request->cookie('film_search');
-        $search = $searchFromInput ?? $searchFromCookie;
+        $search = $request->has('search') ? $searchFromInput : $searchFromCookie;
 
         $query = Film::query();
         if ($search) {
@@ -21,7 +21,13 @@ class FilmController extends Controller
         }
         $films = $query->get();
 
-        Cookie::queue('film_search', $search, 60);
+        // Stocker dans le cookie seulement si search n'est pas vide
+        // Ou supprimer le cookie si la recherche est vide
+        if ($search) {
+            Cookie::queue('film_search', $search, 60);
+        } else {
+            Cookie::queue(Cookie::forget('film_search'));
+        }
 
         return view('film.index', [
             'films' => $films,
