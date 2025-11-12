@@ -2,9 +2,10 @@
 <header class="bg-(--color-back) bg-opacity-80 text-white p-4 flex items-center justify-between">
     <div class="flex items-center gap-8 ">
         <h1 class="text-3xl"><a href="{{ url("/") }}">CinéHub</a></h1>
-        <div class="mt-2 flex gap-6">
-            <p class="text-md"><a href="{{ url("/presentation") }}">Presentation</a></p>
-            <p class="text-md"><a href="{{ url("/contact") }}">Contact</a></p>
+        <div class="mt-2 flex gap-6 text-md">
+            <p ><a href="{{ url("/") }}">accueil</a></p>
+            <p ><a href="{{ url("/presentation") }}">presentation</a></p>
+            <p><a href="{{ url("/contact") }}">contact</a></p>
         </div>
     </div>
     <button
