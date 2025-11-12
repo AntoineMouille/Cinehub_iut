@@ -1,15 +1,13 @@
 # 🎬 CineHub
 
-**Cours / Module :** [Nom du cours]  
-**Université / Département :** [Nom de l’Université / Département]  
-**Enseignant(e) :** [Nom de l’enseignant(e)]  
-**Équipe / Étudiant(s) :** [Ton nom / Noms des membres]
+**Cours :** Developpement Web 
+**Étudiant(s) :** Chef de projet Antoine , Nessim , Ugo , Tom
 
 ---
 
 ## 🧭 Introduction / Contexte
 
-Ce projet **CineHub** est développé dans le cadre du TP / projet de [Nom du module].  
+Ce projet **CineHub** est développé dans le cadre du TP / projet de Cinehub.  
 Le but est de mettre en pratique les concepts vus en cours :
 - architecture MVC,
 - bonnes pratiques de développement web,
@@ -74,13 +72,16 @@ Voici une structure suggérée (tu peux l’adapter selon les conventions du cou
 /public
 .env
 README.md
+```
 
 
 ## 🚀 Commande pour lancer le projet
 
-Pour avoir le css du site 
-il faut lancer la commande suivante : 
+Pour avoir le css du site
+il faut lancer la commande suivante :
 
-```npm run dev , ensuite CTRL + X pour arrêter le processus```
+```npm run dev ``` ensuite CTRL + X pour arrêter le processus
 ```npm run build``` pour compiler le css sans rester en écoute
-puis php artisan serve pour lancer le serveur laravel
+puis ``` php artisan serve ``` pour lancer le serveur laravel
+
+
