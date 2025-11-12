@@ -15,6 +15,7 @@ class Film extends Model
         'titre',
         'date_sortie',
         'synopsis',
+        'media',
         'duree',
         'note',
         'created_at',
