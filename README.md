@@ -74,3 +74,13 @@ Voici une structure suggérée (tu peux l’adapter selon les conventions du cou
 /public
 .env
 README.md
+
+
+## 🚀 Commande pour lancer le projet
+
+Pour avoir le css du site 
+il faut lancer la commande suivante : 
+
+```npm run dev , ensuite CTRL + X pour arrêter le processus```
+```npm run build``` pour compiler le css sans rester en écoute
+puis php artisan serve pour lancer le serveur laravel
