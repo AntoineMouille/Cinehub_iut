@@ -4,12 +4,16 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FilmController;
 use App\Models\Film;
 
-Route::get('/accueil', function () {
-    return view('layouts.acceuil');
+Route::get('/contact', function () {
+    return view('layouts.contact');
 });
 
 Route::get('/profil', function () {
    return view('layouts.profil');
 });
 
-Route::get('/', [FilmController::class, 'index'])->name('film.index');
+Route::get('/', [FilmController::class, 'index'])->name('layouts.index');
+
+Route::get('/presentation', function () {
+    return view('layouts.presentation');
+});
