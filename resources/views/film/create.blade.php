@@ -1,17 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'Ajouter un film')
-
 @section('content')
-    <div class="container mx-auto px-4 py-8 max-w-3xl">
-        <div class="bg-gray-800 rounded-lg shadow-xl p-8">
-            <h1 class="text-4xl font-bold mb-8 text-center">🎬 Ajouter un Nouveau Film</h1>
+    <div class="container mx-auto px-4 py-8" style="max-width: 800px;">
+        <div class="bg-white rounded-lg shadow-lg p-8" style="background-color: white;">
+            <h1 class="text-3xl font-bold mb-8 text-center" style="color: #333;">
+                🎬 Ajouter un Nouveau Film
+            </h1>
 
-            <!-- Affichage des erreurs -->
             @if($errors->any())
-                <div class="bg-red-500 text-white px-6 py-4 rounded-lg mb-6">
-                    <p class="font-bold mb-2">❌ Erreurs de validation :</p>
-                    <ul class="list-disc list-inside">
+                <div style="background-color: #fee; border-left: 4px solid #f00; padding: 15px; margin-bottom: 20px; color: #c00;">
+                    <p style="font-weight: bold; margin-bottom: 10px;">❌ Erreurs :</p>
+                    <ul style="list-style: disc; padding-left: 20px;">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -23,8 +22,8 @@
                 @csrf
 
                 <!-- Titre -->
-                <div class="mb-6">
-                    <label class="block text-gray-300 font-bold mb-2" for="title">
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; color: #333; font-weight: bold; margin-bottom: 8px;" for="title">
                         Titre du film *
                     </label>
                     <input type="text"
@@ -32,13 +31,13 @@
                            id="title"
                            value="{{ old('title') }}"
                            placeholder="Ex: Inception, Interstellar..."
-                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-white"
-                           required>
+                           required
+                           style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; color: #333;">
                 </div>
 
                 <!-- URL de l'affiche -->
-                <div class="mb-6">
-                    <label class="block text-gray-300 font-bold mb-2" for="media">
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; color: #333; font-weight: bold; margin-bottom: 8px;" for="media">
                         URL de l'affiche
                     </label>
                     <input type="url"
@@ -46,31 +45,31 @@
                            id="media"
                            value="{{ old('media') }}"
                            placeholder="https://exemple.com/affiche.jpg"
-                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-white">
-                    <p class="text-gray-400 text-sm mt-1">💡 Conseil: Utilisez une URL d'image valide (JPG, PNG, WEBP)</p>
+                           style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; color: #333;">
+                    <p style="color: #666; font-size: 14px; margin-top: 5px;">💡 Utilisez une URL d'image valide</p>
                 </div>
 
                 <!-- Description -->
-                <div class="mb-6">
-                    <label class="block text-gray-300 font-bold mb-2" for="body">
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; color: #333; font-weight: bold; margin-bottom: 8px;" for="body">
                         Description / Synopsis *
                     </label>
                     <textarea name="body"
                               id="body"
                               rows="8"
-                              placeholder="Décrivez le film, son histoire, ses acteurs..."
-                              class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-white"
-                              required>{{ old('body') }}</textarea>
+                              required
+                              placeholder="Décrivez le film..."
+                              style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; color: #333; resize: vertical;">{{ old('body') }}</textarea>
                 </div>
 
                 <!-- Boutons -->
-                <div class="flex gap-4">
+                <div style="display: flex; gap: 15px;">
                     <button type="submit"
-                            class="flex-1 bg-red-600 text-white px-8 py-4 rounded-lg hover:bg-red-700 transition font-bold text-lg">
+                            style="flex: 1; background-color: #dc2626; color: white; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; border: none; cursor: pointer;">
                         📤 Ajouter le Film
                     </button>
                     <a href="{{ route('films.index') }}"
-                       class="flex-1 text-center bg-gray-700 text-white px-8 py-4 rounded-lg hover:bg-gray-600 transition font-bold text-lg">
+                       style="flex: 1; background-color: #6b7280; color: white; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; text-align: center; text-decoration: none; display: block;">
                         Annuler
                     </a>
                 </div>
