@@ -2,10 +2,10 @@
 
 <!doctype html>
 <html>
-@include('head')
+@include('components.head')
 <body class="bg-(--color-primary)">
 <div class="min-h-screen flex flex-col">
-    @include('header')
+    @include('components.header')
     <main class="flex-grow p-4">
        <form method="POST" >{{-- action="{{ route('profile.update') }}"--}}
             @csrf
@@ -37,7 +37,7 @@
 
         </form>
     </main>
-    @include('footer')
+    @include('components.footer')
 </div>
 </body>
 </html>
