@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Modifier - ' . $film->title)
-
 @section('content')
-    <div class="container mx-auto px-4 py-8 max-w-3xl">
-        <div class="bg-gray-800 rounded-lg shadow-xl p-8">
-            <h1 class="text-4xl font-bold mb-2 text-center">✏️ Modifier le Film</h1>
-            <p class="text-gray-400 text-center mb-8">{{ $film->title }}</p>
+    <div class="container mx-auto px-4 py-8" style="max-width: 800px;">
+        <div class="bg-white rounded-lg shadow-lg p-8" style="background-color: white;">
+            <h1 class="text-3xl font-bold mb-2 text-center" style="color: #333;">
+                ✏️ Modifier le Film
+            </h1>
+            <p class="text-center mb-8" style="color: #666;">{{ $film->title }}</p>
 
             @if($errors->any())
-                <div class="bg-red-500 text-white px-6 py-4 rounded-lg mb-6">
-                    <p class="font-bold mb-2">❌ Erreurs de validation :</p>
-                    <ul class="list-disc list-inside">
+                <div style="background-color: #fee; border-left: 4px solid #f00; padding: 15px; margin-bottom: 20px; color: #c00;">
+                    <p style="font-weight: bold; margin-bottom: 10px;">❌ Erreurs :</p>
+                    <ul style="list-style: disc; padding-left: 20px;">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -23,49 +23,46 @@
                 @csrf
                 @method('PUT')
 
-                <div class="mb-6">
-                    <label class="block text-gray-300 font-bold mb-2" for="title">Titre du film *</label>
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; color: #333; font-weight: bold; margin-bottom: 8px;">Titre *</label>
                     <input type="text"
                            name="title"
-                           id="title"
                            value="{{ old('title', $film->title) }}"
-                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-white"
-                           required>
+                           required
+                           style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; color: #333;">
                 </div>
 
                 @if($film->media)
-                    <div class="mb-4">
-                        <label class="block text-gray-300 font-bold mb-2">Affiche actuelle</label>
-                        <img src="{{ $film->media }}" alt="{{ $film->title }}" class="w-48 rounded-lg shadow-lg">
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; color: #333; font-weight: bold; margin-bottom: 8px;">Affiche actuelle</label>
+                        <img src="{{ $film->media }}" alt="{{ $film->title }}" style="width: 200px; border-radius: 8px;">
                     </div>
                 @endif
 
-                <div class="mb-6">
-                    <label class="block text-gray-300 font-bold mb-2" for="media">URL de l'affiche</label>
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; color: #333; font-weight: bold; margin-bottom: 8px;">URL de l'affiche</label>
                     <input type="url"
                            name="media"
-                           id="media"
                            value="{{ old('media', $film->media) }}"
                            placeholder="https://exemple.com/affiche.jpg"
-                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-white">
+                           style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; color: #333;">
                 </div>
 
-                <div class="mb-6">
-                    <label class="block text-gray-300 font-bold mb-2" for="body">Description *</label>
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; color: #333; font-weight: bold; margin-bottom: 8px;">Description *</label>
                     <textarea name="body"
-                              id="body"
                               rows="8"
-                              class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-white"
-                              required>{{ old('body', $film->body) }}</textarea>
+                              required
+                              style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; color: #333; resize: vertical;">{{ old('body', $film->body) }}</textarea>
                 </div>
 
-                <div class="flex gap-4">
+                <div style="display: flex; gap: 15px;">
                     <button type="submit"
-                            class="flex-1 bg-red-600 text-white px-8 py-4 rounded-lg hover:bg-red-700 transition font-bold text-lg">
+                            style="flex: 1; background-color: #dc2626; color: white; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; border: none; cursor: pointer;">
                         💾 Mettre à jour
                     </button>
                     <a href="{{ route('films.show', $film->id) }}"
-                       class="flex-1 text-center bg-gray-700 text-white px-8 py-4 rounded-lg hover:bg-gray-600 transition font-bold text-lg">
+                       style="flex: 1; background-color: #6b7280; color: white; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; text-align: center; text-decoration: none; display: block;">
                         Annuler
                     </a>
                 </div>
