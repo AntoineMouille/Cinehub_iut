@@ -6,35 +6,43 @@ use App\Http\Controllers\Controller;
 use App\Models\Film;
 use Illuminate\Http\Request;
 
-
 class UpdateController extends Controller
 {
-
-    public function edit(Film $film)
+    /**
+     * Affiche le formulaire de modification d'un film
+     */
+    public function edit($id)
     {
-        return view('films.edit', compact('film'));
+        $film = Film::findOrFail($id);
+        return view('film.edit', compact('film'));
     }
 
-
-    public function update(Request $request, Film $film)
+    /**
+     * Met à jour un film dans la base de données
+     */
+    public function update(Request $request, $id)
     {
         // Validation des données
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'release_date' => 'required|date',
-            'duration' => 'required|integer|min:1',
-            'genre' => 'required|string|max:100',
-            'director' => 'required|string|max:255',
-            'poster' => 'nullable|url',
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'synopsis' => 'nullable|string',
+            'date_sortie' => 'required|date',
+            'duree' => 'required|integer|min:1',
+            'note' => 'required|numeric|min:0|max:5',
+            'media' => 'nullable|url|max:500',
         ]);
 
-        // Mettre à jour le film
-        $film->update($validated);
+        // Mise à jour du film
+        $film = Film::findOrFail($id);
+        $film->titre = $request->input('titre');
+        $film->synopsis = $request->input('synopsis');
+        $film->date_sortie = $request->input('date_sortie');
+        $film->duree = $request->input('duree');
+        $film->note = $request->input('note');
+        $film->media = $request->input('media');
+        $film->save();
 
-        // Rediriger avec message de succès
-        return redirect()
-            ->route('films.show', $film)
-            ->with('success', 'Film modifié avec succès !');
+        // Redirection avec un message de succès
+        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
     }
 }
