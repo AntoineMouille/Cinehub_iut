@@ -4,10 +4,12 @@
 <div class="border rounded-lg shadow-md p-4 bg-white">
 
     @if($film->media) {{-- Si url pas vide --}}
-        <img src="{{ $film->media }}" {{-- Affiche l'image --}}
-             alt="Affiche de {{ $film->titre }}"
-             class="w-full h-auto" {{-- Un peu de style --}}
-        >
+        <a href="{{ route('films.show', $film->id) }}"> {{-- Lien ajouté autour de l'image pour la rendre cliquable --}}
+            <img src="{{ $film->media }}" {{-- Affiche l'image --}}
+                 alt="Affiche de {{ $film->titre }}"
+                class="w-full h-auto" {{-- Un peu de style --}}
+            >
+        </a>
     @else
         <div class="h-48 w-full bg-gray-100 flex items-center justify-center"> {{--Un fond gris si il n'y a pas d'affiche--}}
             <span class="text-gray-400 text-sm">Pas d'affiche</span>

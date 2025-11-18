@@ -19,4 +19,6 @@ Route::get('/presentation', function () {
     return view('layouts.presentation');
 });
 
-Route::resource('films', PostController::class);
+Route::get('/films/{id}', [FilmController::class, 'show'])->name('films.show'); //permet de voir le detail d'un film
+//{id} pour recup l'id du film dans l'url
+//class 'show' dans FilmController.php

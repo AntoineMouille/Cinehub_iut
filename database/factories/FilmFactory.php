@@ -15,6 +15,7 @@ class FilmFactory extends Factory
             'titre' => $this->faker->sentence(3, true),
             'date_sortie' => $this->faker->date(),
             'synopsis' => $this->faker->paragraph(4),
+            'media' => 'https://picsum.photos/id/' . $this->faker->numberBetween(1, 200) . '/640/480',
             'duree' => $this->faker->numberBetween(60, 300),
             'note' => $this->faker->randomFloat(1, 0, 5),
         ];

@@ -34,4 +34,11 @@ class FilmController extends Controller
             'search' => $search
         ]);
     }
+
+    public function show($id) {
+        $film = Film::findOrFail($id); // Trouver le film par son ID ou échouer
+        return view('film.show', compact('film')); // Retourner la vue avec le film
+        //compact film permet de passer la variable $film à la vue
+    }
+
 }
