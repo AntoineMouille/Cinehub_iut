@@ -69,7 +69,6 @@
                    class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
 
             <div>
                 <label for="duree" class="block text-sm font-semibold text-gray-700 mb-2">
@@ -81,36 +80,9 @@
                        value="{{ old('duree', $film->duree) }}"
                        required
                        min="1"
-                       class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                       placeholder="Ex: 148">
+                       class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
-            <div>
-                <label for="genre" class="block text-sm font-semibold text-gray-700 mb-2">
-                    Genre <span class="text-red-500">*</span>
-                </label>
-                <input type="text"
-                       name="genre"
-                       id="genre"
-                       value="{{ old('genre', $film->genre) }}"
-                       class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                       placeholder="Ex: Science-Fiction">
-            </div>
-
-        </div>
-
-        <div class="mb-4">
-            <label for="realisateur" class="block text-sm font-semibold text-gray-700 mb-2">
-                Réalisateur <span class="text-red-500">*</span>
-            </label>
-            <input type="text"
-                   name="realisateur"
-                   id="realisateur"
-                   value="{{ old('realisateur', $film->realisateur) }}"
-                   required
-                   class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                   placeholder="Ex: Christopher Nolan">
-        </div>
 
         <div class="mb-4">
             <label for="media" class="block text-sm font-semibold text-gray-700 mb-2">
