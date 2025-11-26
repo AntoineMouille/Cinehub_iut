@@ -6,8 +6,8 @@
         <h1 class="text-3xl font-extrabold text-white text-center">Création de film</h1>
     </div>
 
-    <form method="POST" class="p-8 bg-white flex flex-col space-y-5">
-
+    <form method="POST" class="p-8 bg-white flex flex-col space-y-5" action="{{ route("films.store") }}">
+        @csrf
 
 
         <div>
@@ -30,18 +30,26 @@
         </div>
 
         <div>
-            <label for="note" class="block text-sm font-medium text-gray-700 mb-1">Note (/20)</label>
+            <label for="note" class="block text-sm font-medium text-gray-700 mb-1">Note (/5)</label>
             <input type="number" name="note" id="note" required
                    min="0" max="20" step="0.1"
-                   placeholder="Ex: 15.5"
+                   placeholder="Ex: 3.5"
                    class="w-full p-2 border border-gray-300 rounded focus:border-blue-500 focus:ring-blue-500 hover:bg-gray-50"/>
         </div>
 
         <div>
             <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
-            <textarea name="description" id="description" rows="5"
+            <textarea name="synopsis" id="synopsis" rows="5"
                       class="w-full h-32 p-2 border border-gray-300 rounded focus:border-blue-500 focus:ring-blue-500 hover:bg-gray-50"
             ></textarea>
+        </div>
+
+        <div>
+            <label for="media" class="block text-sm font-medium text-gray-700 mb-1">lien de l'image</label>
+            <input type="url" name="media" id="note" required
+                   min="0" max="500" step="0.1"
+                   placeholder="Ex: https://lien.image.fr"
+                   class="w-full p-2 border border-gray-300 rounded focus:border-blue-500 focus:ring-blue-500 hover:bg-gray-50"/>
         </div>
 
         <div class="flex justify-between space-x-4 mt-2 pt-4">
@@ -53,6 +61,7 @@
 
             <button type="submit"
                     class="flex-1 py-2 px-4 border border-transparent rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 transition duration-150">
+
                 Valider
             </button>
         </div>

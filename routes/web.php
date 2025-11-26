@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FilmController;
 use App\Models\Film;
-use App\Http\Controllers\PostController;
+
 
 Route::get('/contact', function () {
     return view('layouts.contact');
@@ -26,3 +26,8 @@ Route::get('/films/{id}/edit', [FilmController::class, 'edit'])->name('films.edi
 
 // Route pour enregistrer la modification
 Route::put('/films/{id}', [FilmController::class, 'update'])->name('films.update');
+
+Route::get('/create', [FilmController::class, 'create'])->name('films.create');
+Route::post('/create', [FilmController::class, 'store'])->name('films.store');
+
+Route::delete('/films/{id}', [FilmController::class, 'destroy'])->name('films.destroy');
