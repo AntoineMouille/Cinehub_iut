@@ -127,7 +127,7 @@
 
         <div class="mb-6">
             <label for="note" class="block text-sm font-semibold text-gray-700 mb-2">
-                Note (sur 10)
+                Note (sur 5)
             </label>
             <input type="number"
                    name="note"
