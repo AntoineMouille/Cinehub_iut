@@ -1,7 +1,9 @@
 @include('components.header')
-<body class="bg-gray-100 p-10">
+<body class="bg-gray-100">
 
-<div class="max-w-7xl mx-auto">
+@include('components.search')
+
+<div class="max-w-7xl mx-auto px-4 py-10">
 
     @if (session('success'))
         <div class="bg-green-100 border-l-4 border-green-600 text-green-700 p-4 rounded-lg mb-6 shadow">
@@ -14,7 +16,13 @@
             <x-film-card :film="$film" />
         @empty
             <div class="col-span-full text-center py-16">
-                <p class="text-gray-500 text-2xl">Aucun film trouvé. </p>
+                <p class="text-gray-500 text-2xl">Aucun film trouvé.</p>
+                @if($search)
+                    <p class="text-gray-400 mt-2">Aucun résultat pour "{{ $search }}"</p>
+                    <a href="{{ route('layouts.index') }}" class="text-blue-600 hover:underline mt-4 inline-block">
+                        Réinitialiser la recherche
+                    </a>
+                @endif
             </div>
         @endforelse
     </div>
