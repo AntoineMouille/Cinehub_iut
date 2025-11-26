@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FilmController;
 use App\Models\Film;
 
+
 Route::get('/contact', function () {
     return view('layouts.contact');
 });
