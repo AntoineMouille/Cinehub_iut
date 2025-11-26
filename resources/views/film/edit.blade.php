@@ -12,16 +12,15 @@
 
 <div class="max-w-2xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden">
 
-    {{-- En-tête --}}
     <div class="bg-black text-white p-6">
-        <h1 class="text-3xl font-bold">✏️ Modifier le film</h1>
+        <h1 class="text-3xl font-bold">Modifier le film</h1>
         <p class="text-blue-100 mt-2">Film : {{ $film->titre }}</p>
     </div>
 
-    {{-- Affichage des erreurs de validation --}}
+
     @if ($errors->any())
         <div class="bg-red-100 border-l-4 border-red-600 text-red-700 p-4 m-6">
-            <p class="font-bold mb-2">⚠️ Erreurs de validation :</p>
+            <p class="font-bold mb-2">Erreurs de validation :</p>
             <ul class="list-disc list-inside">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -30,12 +29,10 @@
         </div>
     @endif
 
-    {{-- Formulaire --}}
     <form action="{{ route('films.update', $film->id) }}" method="POST" class="p-6">
         @csrf
         @method('PUT')
 
-        {{-- Titre --}}
         <div class="mb-4">
             <label for="titre" class="block text-sm font-semibold text-gray-700 mb-2">
                 Titre <span class="text-red-500">*</span>
@@ -49,7 +46,6 @@
                    placeholder="Ex: Inception">
         </div>
 
-        {{-- Synopsis --}}
         <div class="mb-4">
             <label for="synopsis" class="block text-sm font-semibold text-gray-700 mb-2">
                 Description
@@ -61,7 +57,6 @@
                       placeholder="Synopsis du film...">{{ old('synopsis', $film->synopsis) }}</textarea>
         </div>
 
-        {{-- Date de sortie --}}
         <div class="mb-4">
             <label for="date_sortie" class="block text-sm font-semibold text-gray-700 mb-2">
                 Date de sortie <span class="text-red-500">*</span>
@@ -74,10 +69,8 @@
                    class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
-        {{-- Grille 2 colonnes : Durée et Genre --}}
         <div class="grid grid-cols-2 gap-4 mb-4">
 
-            {{-- Durée --}}
             <div>
                 <label for="duree" class="block text-sm font-semibold text-gray-700 mb-2">
                     Durée (minutes) <span class="text-red-500">*</span>
@@ -92,7 +85,6 @@
                        placeholder="Ex: 148">
             </div>
 
-            {{-- Genre --}}
             <div>
                 <label for="genre" class="block text-sm font-semibold text-gray-700 mb-2">
                     Genre <span class="text-red-500">*</span>
@@ -107,7 +99,6 @@
 
         </div>
 
-        {{-- Réalisateur --}}
         <div class="mb-4">
             <label for="realisateur" class="block text-sm font-semibold text-gray-700 mb-2">
                 Réalisateur <span class="text-red-500">*</span>
@@ -121,7 +112,6 @@
                    placeholder="Ex: Christopher Nolan">
         </div>
 
-        {{-- URL de l'affiche (media) --}}
         <div class="mb-4">
             <label for="media" class="block text-sm font-semibold text-gray-700 mb-2">
                 URL de l'affiche
@@ -135,7 +125,6 @@
             <p class="text-xs text-gray-500 mt-1">URL vers l'affiche du film</p>
         </div>
 
-        {{-- Note --}}
         <div class="mb-6">
             <label for="note" class="block text-sm font-semibold text-gray-700 mb-2">
                 Note (sur 10)
@@ -151,7 +140,6 @@
                    placeholder="Ex: 8.5">
         </div>
 
-        {{-- Boutons d'action --}}
         <div class="flex gap-3">
             <button type="submit"
                     class="flex-1 bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700">
