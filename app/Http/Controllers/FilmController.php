@@ -69,7 +69,7 @@ class FilmController extends Controller
         $film->media = $request->input('media');
         $film->save();
 
-        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
+        return redirect()->route('layouts.index')->with('Film mis à jour avec succès.');
     }
 
 }
