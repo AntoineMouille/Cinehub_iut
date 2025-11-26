@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Film;
 
+use App\Models\Film;
 use Illuminate\Http\Request;
 
 class CreateController
