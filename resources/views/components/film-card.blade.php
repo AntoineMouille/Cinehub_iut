@@ -1,35 +1,49 @@
 @props(['film'])
 
-{{-- Ce composant attend de recevoir une variable nommée $film --}}
-<div class="border rounded-lg shadow-md p-4 bg-white">
+{{-- Carte de film - hauteur uniforme --}}
+<div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col h-full">
 
-    @if($film->media) {{-- Si url pas vide --}}
-        <img src="{{ $film->media }}" {{-- Affiche l'image --}}
-             alt="Affiche de {{ $film->titre }}"
-             class="w-full h-auto" {{-- Un peu de style --}}
-        >
+    {{-- Image (hauteur fixe) --}}
+    @if($film->media)
+        <img src="{{ $film->media }}"
+             alt="{{ $film->titre }}"
+             class="w-full h-48 object-cover">
     @else
-        <div class="h-48 w-full bg-gray-100 flex items-center justify-center"> {{--Un fond gris si il n'y a pas d'affiche--}}
-            <span class="text-gray-400 text-sm">Pas d'affiche</span>
+        <div class="h-48 w-full bg-gray-200 flex items-center justify-center">
+            <span class="text-gray-400 text-5xl">🎬</span>
         </div>
     @endif
 
-    <div class="p-4">
-        <h3 class="text-xl font-bold mb-2">{{ $film->titre }}</h3>
+    {{-- Contenu --}}
+    <div class="p-5 flex flex-col flex-1">
 
-        <div class="text-sm text-gray-600 mb-3">
-            <p>Sortie le : {{ $film->date_sortie->format('d/m/Y') }}</p>
-            <p>Durée : {{ $film->duree }} minutes</p>
-        </div>
+        {{-- Titre --}}
+        <h3 class="text-xl font-bold text-gray-900 mb-3">
+            {{ $film->titre }}
+        </h3>
 
-        <div class="mb-3">
-            <span class="inline-block bg-yellow-400 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                Note : {{ $film->note }} / 5
-            </span>
-        </div>
-
-        <p class="text-gray-700 text-sm">
-        {{ $film->synopsis }}
+        {{-- Synopsis (occupe l'espace disponible) --}}
+        <p class="text-gray-700 text-sm mb-4 flex-1">
+            {{ $film->synopsis }}
         </p>
+
+        {{-- Informations (en bas avant les boutons) --}}
+        <div class="text-sm text-gray-900 mb-4 space-y-1">
+            <p>Sortie : {{ $film->date_sortie->format('d/m/Y') }}</p>
+            <p>Durée : {{ $film->duree }} min</p>
+            <p class="font-bold">Note : {{ $film->note }}/5</p>
+        </div>
+
+        {{-- Boutons (toujours en bas) --}}
+        <div class="flex gap-2">
+            <a href="{{ route('films.show', $film->id) }}"
+               class="flex-1 text-center bg-blue-600 text-white py-2. 5 rounded hover:bg-blue-700 transition font-medium">
+                Voir détails
+            </a>
+            <a href="{{ route('films.edit', $film->id) }}"
+               class="flex-1 text-center bg-yellow-500 text-white py-2. 5 rounded hover:bg-yellow-600 transition font-medium">
+                Modifier
+            </a>
+        </div>
     </div>
 </div>
