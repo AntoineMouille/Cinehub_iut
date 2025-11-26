@@ -14,7 +14,7 @@
 
         <button
             class="bg-(--color-secondary) hover:bg-(--color-secondary-hover) text-white font-bold py-2 px-4 rounded">
-            <a href="{{ url("/create") }}">nouveau film</a>
+            <a href="{{ url('/create') }}">nouveau film</a>
         </button>
 
         <button
@@ -22,5 +22,13 @@
             <a href="{{ url("/profil") }}">profil</a>
         </button>
     </div>
-
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 </header>
