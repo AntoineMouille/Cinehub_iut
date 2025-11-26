@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FilmController;
 use App\Models\Film;
-use App\Http\Controllers\PostController;
+
 
 Route::get('/contact', function () {
     return view('layouts.contact');
