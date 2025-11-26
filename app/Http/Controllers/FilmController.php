@@ -72,4 +72,43 @@ class FilmController extends Controller
         return redirect()->route('layouts.index')->with('Film mis à jour avec succès.');
     }
 
+    public function create(){
+        return view('film.create');
+    }
+
+    public function store(Request $request){
+        // Validation des données
+
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'synopsis' => 'nullable|string',
+            'date_sortie' => 'required|date',
+            'duree' => 'required|integer|min:1',
+            'note' => 'required|numeric|min:0|max:5',
+            'media' => 'nullable|url|max:500',
+        ]);
+
+        // Si la validation échoue, Laravel redirige automatiquement l'utilisateur vers le formulaire avec les erreurs.
+        // Création du film
+        $film = new Film();
+        $film->titre = $request->input('titre');
+        $film->synopsis = $request->input('synopsis');
+        $film->date_sortie = $request->input('date_sortie');
+        $film->duree = $request->input('duree');
+        $film->note = $request->input('note');
+        $film->media = $request->input('media');
+        $film->save();
+
+
+
+        // Redirection avec un message de succès
+        return redirect()->route('layouts.index')->with('success', 'Film créé avec succès.');
+    }
+
+    public function destroy($id){
+        $film = Film::findOrFail($id);
+        $film->delete();
+        return redirect()->route('layouts.index')->with('success', 'Film supprimé avec succès.');
+    }
+
 }

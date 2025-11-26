@@ -35,15 +35,27 @@
         </div>
 
         {{-- Boutons (toujours en bas) --}}
-        <div class="flex gap-2">
-            <a href="{{ route('films.show', $film->id) }}"
-               class="flex-1 text-center bg-blue-600 text-white py-2. 5 rounded hover:bg-blue-700 transition font-medium">
-                Voir détails
-            </a>
-            <a href="{{ route('films.edit', $film->id) }}"
-               class="flex-1 text-center bg-yellow-500 text-white py-2. 5 rounded hover:bg-yellow-600 transition font-medium">
-                Modifier
-            </a>
-        </div>
+
+
+            <div class="flex gap-2">
+                <a href="{{ route('films.show', $film->id) }}"
+                   class="flex-1 text-center bg-blue-600 text-white py-2.5 rounded hover:bg-blue-700 transition font-medium">
+                    Voir détails
+                </a>
+                <a href="{{ route('films.edit', $film->id) }}"
+                   class="flex-1 text-center bg-yellow-500 text-white py-2.5 rounded hover:bg-yellow-600 transition font-medium">
+                    Modifier
+                </a>
+
+                <form method="POST" action="{{ route('films.destroy', $film->id ) }}" class="flex-1 h-full">
+                    @method('DELETE')
+                    @csrf
+                    <button type="submit"
+                            class="w-full h-full text-center bg-red-600 text-white py-2.5 rounded hover:bg-red-700 transition font-medium cursor-pointer">
+                        Delete
+                    </button>
+                </form>
+            </div>
+
     </div>
 </div>
