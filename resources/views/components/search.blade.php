@@ -1,5 +1,5 @@
 
-    <div class=" bg-gray-100 py-4  shadow-md mb-8">
+    <div class="bg-gray-100 py-4 shadow-md mb-8">
         <div class="max-w-4xl mx-auto px-4">
             <form action="{{ route('layouts.index') }}" method="GET" class="flex items-center">
                 <label for="search" class="sr-only">Recherche</label>
