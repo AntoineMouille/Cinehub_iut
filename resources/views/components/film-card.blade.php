@@ -50,7 +50,7 @@
                 <form method="POST" action="{{ route('films.destroy', $film->id ) }}" class="flex-1 h-full">
                     @method('DELETE')
                     @csrf
-                    <button type="submit"
+                    <button type="submit" onclick="return confirm('Es-tu sûr de vouloir supprimer ce film ?')"
                             class="w-full h-full text-center bg-red-600 text-white py-2.5 rounded hover:bg-red-700 transition font-medium cursor-pointer">
                         Delete
                     </button>
