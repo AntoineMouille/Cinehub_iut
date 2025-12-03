@@ -15,3 +15,30 @@
     --color-accent: #7D73A5;
     --color-text: #6e6d6d;
 }
+#user-menu {
+    display: none;
+}
+
+#user-menu:target {
+    display: block;
+}
+#user-menu:target + .menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: transparent;
+    cursor: default;
+}
+
+.menu-overlay,
+a[href="#user-menu"] {
+    outline: none;
+}
+
+.text-back {
+    color: var(--color-primary);
+}
+
+.text-back:hover {
+    color: var(--color-back);
+}
