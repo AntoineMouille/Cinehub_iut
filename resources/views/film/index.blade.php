@@ -1,14 +1,33 @@
-@extends('layouts.app')
+@include('components.header')
+<body class="bg-gray-100">
 
-@section('content')
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+@include('components.search')
+
+<div class="max-w-7xl mx-auto px-4 py-10">
+
+    @if (session('success'))
+        <div class="bg-green-100 border-l-4 border-green-600 text-green-700 p-4 rounded-lg mb-6 shadow">
+            <p class="font-semibold"> {{ session('success') }}</p>
+        </div>
+    @endif
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse ($films as $film)
-            <x-film-card :film="$film"/>
+            <x-film-card :film="$film" />
         @empty
-            <p class="col-span-full text-center text-gray-500 text-xl">
-                Aucun film trouvé
-            </p>
+            <div class="col-span-full text-center py-16">
+                <p class="text-gray-500 text-2xl">Aucun film trouvé.</p>
+                @if($search)
+                    <p class="text-gray-400 mt-2">Aucun résultat pour "{{ $search }}"</p>
+                    <a href="{{ route('layouts.index') }}" class="text-blue-600 hover:underline mt-4 inline-block">
+                        Réinitialiser la recherche
+                    </a>
+                @endif
+            </div>
         @endforelse
     </div>
-@endsection
 
+</div>
+
+</body>
+@include('components.footer')
