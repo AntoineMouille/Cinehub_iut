@@ -39,7 +39,7 @@
     @auth()
         <div class="relative">
             <a href="#user-menu" class="flex items-center gap-2 focus:outline-none">
-                <span>{{ Auth::user()->name }}</span>
+                <span>{{ Auth::user()->prenom }}</span>
                 <i class="fa-solid fa-caret-down"></i>
             </a>
             <div id="user-menu" class="absolute right-0 mt-2 w-48 bg-(--color-back) border border-gray-200 rounded-md shadow-lg z-30">

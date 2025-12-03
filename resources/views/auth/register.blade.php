@@ -18,12 +18,23 @@
                     @csrf
 
                     <div class="grid gap-y-4">
-                        <!-- Name -->
+                        <!-- Nom -->
                         <div>
-                            <label class="mb-3 dark:text-white" for="name">Name</label>
-                            <input id="name" name="name" type="text" value="{{ old('name') }}" required
+                            <label class="mb-3 dark:text-white" for="name">Nom</label>
+                            <input id="nom" name="nom" type="text" value="{{ old('nom') }}" required
                                    class="block w-full rounded-md border-gray-200 px-3 py-2 focus:ring-2 focus:ring-blue-500" />
-                            @error('name')
+                            @error('nom')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- Nom -->
+
+                        <div>
+                            <label class="mb-3 dark:text-white" for="name">Prenom</label>
+                            <input id="prenom" name="prenom" type="text" value="{{ old('prenom') }}" required
+                                   class="block w-full rounded-md border-gray-200 px-3 py-2 focus:ring-2 focus:ring-blue-500" />
+                            @error('prenom')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
