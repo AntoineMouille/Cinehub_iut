@@ -7,6 +7,10 @@
             <p ><a href="{{ url("/") }}">Accueil</a></p>
             <p ><a href="{{ url("/presentation") }}">Presentation</a></p>
             <p><a href="{{ url("/contact") }}">Contact</a></p>
+            <button
+                class="bg-(--color-secondary) hover:bg-(--color-secondary-hover) text-white font-bold py-2 px-4 rounded">
+                <a href="{{ url('/create') }}">nouveau film</a>
+            </button>
         </div>
     </div>
 
@@ -26,10 +30,6 @@
     @endif
     @guest()
         <nav class="flex items-right gap-4">
-            <button
-                class="bg-(--color-secondary) hover:bg-(--color-secondary-hover) text-white font-bold py-2 px-4 rounded">
-                <a href="{{ url('/create') }}">nouveau film</a>
-            </button>
             <a href="{{route('register')}}" class="px-3 py-2 rounded-md bg-(--color-secondary) hover:bg-(--color-secondary-hover)"><i class="fas fa-id-card"></i>
                 Incription</a>
             <a href="{{route('login')}}" class="px-3 py-2 rounded-md bg-(--color-secondary) hover:bg-(--color-secondary-hover)"><i class="fas fa-right-to-bracket"></i>
