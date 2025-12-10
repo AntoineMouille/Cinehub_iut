@@ -3,18 +3,28 @@
 
     <div class="flex items-center gap-8">
         <h1 class="text-3xl"><a href="{{ url("/") }}">CinéHub</a></h1>
-        <div class="mt-2 flex gap-6 text-md">
-            <p ><a href="{{ url("/") }}">Accueil</a></p>
-            <p ><a href="{{ url("/presentation") }}">Presentation</a></p>
-            <p><a href="{{ url("/contact") }}">Contact</a></p>
+        <div class="mt-2 flex gap-6 text-md items-center">
+            <p><a href="{{ url("/") }}" class="hover:text-gray-300 transition">Accueil</a></p>
+            <p><a href="{{ url("/presentation") }}" class="hover:text-gray-300 transition">Presentation</a></p>
+            <p><a href="{{ url("/contact") }}" class="hover:text-gray-300 transition">Contact</a></p>
+
+            {{-- Lien Admin intégré ici, "comme les autres" mais avec une petite distinction --}}
+            @auth
+                @if(Auth::user()->role === 'admin')
+                    <p>
+                        <a href="{{ route('users.index') }}" class="text-red-400 hover:text-red-300 font-bold flex items-center gap-1 transition">
+                            <i class="fas fa-users-cog"></i> Admin
+                        </a>
+                    </p>
+                @endif
+            @endauth
         </div>
     </div>
 
     <div class="flex items-center gap-4">
-
-
-
+        {{-- L'ancien bouton Admin a été déplacé plus haut --}}
     </div>
+
     @if ($errors->any())
         <div class="alert alert-danger">
             <ul>
