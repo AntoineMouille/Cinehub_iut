@@ -5,6 +5,8 @@ use App\Http\Controllers\FilmController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\Auth\ProfilController;
 
 Route::get('/', [FilmController::class, 'index'])->name('layouts.index');
 Route::get('/contact', function () { return view('layouts.contact'); });
@@ -18,7 +20,13 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/profil', function () { return view('layouts.profil'); });
+Route::get('/profil', function () {
+    return view('profil.show');
+});
+Route::get('/edit-profile', function () {
+    return view('profil.edit');
+});
+
     Route::get('/films/{id}', [FilmController::class, 'show'])->name('films.show');
 });
 
@@ -32,4 +40,12 @@ Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('users', UserController::class);
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
+    Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+    Route::patch('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password.update');
+    Route::delete('/profil', [ProfilController::class, 'destroy'])->name('profil.destroy');
 });
