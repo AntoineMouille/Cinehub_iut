@@ -13,7 +13,6 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse ($films as $film)
-            {{-- La logique de sécurité pour modifier/supprimer est gérée DANS le composant ci-dessous --}}
             <x-film-card :film="$film" />
         @empty
             <div class="col-span-full text-center py-16">

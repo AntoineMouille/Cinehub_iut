@@ -11,10 +11,8 @@ class FilmController extends Controller
 {
     public function index(Request $request)
     {
-        // Sécurité
         Gate::authorize('viewAny', Film::class);
 
-        // Cookies & Recherche
         $search = $request->input('search') ?? $request->cookie('film_search');
 
         $query = Film::query();

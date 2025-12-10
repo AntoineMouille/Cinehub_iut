@@ -15,7 +15,6 @@ class UserController extends Controller
 
         $users = User::all();
 
-        // CORRECTION : On pointe vers le dossier 'users' (pluriel)
         return view('users.index', compact('users'));
     }
 
@@ -23,7 +22,6 @@ class UserController extends Controller
     {
         if (auth()->user()->role !== 'admin') { abort(403); }
 
-        // CORRECTION : On pointe vers le dossier 'users' (pluriel)
         return view('users.create');
     }
 
@@ -52,7 +50,6 @@ class UserController extends Controller
     {
         if (auth()->user()->role !== 'admin') { abort(403); }
 
-        // CORRECTION : On pointe vers le dossier 'users' (pluriel)
         return view('users.edit', compact('user'));
     }
 

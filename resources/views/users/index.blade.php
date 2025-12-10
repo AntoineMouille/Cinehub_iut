@@ -4,7 +4,6 @@
 
 <div class="w-full px-6 py-10">
 
-    {{-- En-tête avec le bouton style "Film" --}}
     <div class="flex flex-col md:flex-row justify-between items-center mb-8">
         <h1 class="text-3xl font-extrabold text-gray-800 tracking-tight">
             Gestion des utilisateurs
@@ -15,7 +14,6 @@
         </a>
     </div>
 
-    {{-- Messages de notification --}}
     @if (session('success'))
         <div class="bg-green-100 border-l-4 border-green-600 text-green-800 p-4 rounded shadow-sm mb-6 animate-fade-in-down">
             <p class="font-bold">Succès</p>
@@ -23,7 +21,6 @@
         </div>
     @endif
 
-    {{-- Tableau design --}}
     <div class="bg-white rounded-lg shadow-xl overflow-hidden border border-gray-200">
         <div class="overflow-x-auto">
             <table class="min-w-full leading-normal">
