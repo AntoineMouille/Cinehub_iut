@@ -46,7 +46,6 @@
                 </span>
             @endauth
 
-            {{-- Modifier : Admin/Gest --}}
             @can('update', $film)
                 <a href="{{ route('films.edit', $film->id) }}"
                    class="flex-1 text-center bg-yellow-500 text-white py-2.5 rounded hover:bg-yellow-600 transition font-medium">
@@ -54,14 +53,13 @@
                 </a>
             @endcan
 
-            {{-- Supprimer : Admin/Gest --}}
             @can('delete', $film)
                 <form method="POST" action="{{ route('films.destroy', $film->id ) }}" class="flex-1 h-full">
                     @method('DELETE')
                     @csrf
                     <button type="submit" onclick="return confirm('Es-tu sûr de vouloir supprimer ce film ?')"
                             class="w-full h-full text-center bg-red-600 text-white py-2.5 rounded hover:bg-red-700 transition font-medium cursor-pointer">
-                        Delete
+                        Supprimer
                     </button>
                 </form>
             @endcan
