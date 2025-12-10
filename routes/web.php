@@ -2,20 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Models\Film;
 
 Route::get('/', [FilmController::class, 'index'])->name('layouts.index');
-
-Route::get('/contact', function () {
-    return view('layouts.contact');
-});
-
-Route::get('/presentation', function () {
-    return view('layouts.presentation');
-});
-
+Route::get('/contact', function () { return view('layouts.contact'); });
+Route::get('/presentation', function () { return view('layouts.presentation'); });
 
 Route::middleware('guest')->group(function () {
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
@@ -25,24 +18,18 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/profil', function () {
-        return view('layouts.profil');
-    });
-
+    Route::get('/profil', function () { return view('layouts.profil'); });
     Route::get('/films/{id}', [FilmController::class, 'show'])->name('films.show');
 });
 
-
 Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
-
-    // Création
     Route::get('/create', [FilmController::class, 'create'])->name('films.create');
     Route::post('/create', [FilmController::class, 'store'])->name('films.store');
-
-    // Modification
     Route::get('/films/{id}/edit', [FilmController::class, 'edit'])->name('films.edit');
     Route::put('/films/{id}', [FilmController::class, 'update'])->name('films.update');
-
-    // Suppression
     Route::delete('/films/{id}', [FilmController::class, 'destroy'])->name('films.destroy');
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::resource('users', UserController::class);
 });
