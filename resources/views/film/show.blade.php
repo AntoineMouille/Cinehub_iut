@@ -9,12 +9,10 @@
 
 <div class="max-w-2xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden">
 
-    {{-- Image --}}
     @if($film->media)
         <img src="{{ $film->media }}" alt="Affiche" class="w-full h-64 object-cover">
     @endif
 
-    {{-- Contenu --}}
     <div class="p-6">
         <h1 class="text-3xl font-bold mb-2">{{ $film->titre }}</h1>
 
@@ -29,7 +27,6 @@
             {{ $film->synopsis }}
         </p>
 
-        {{-- Bouton retour --}}
         <a href="{{ route('layouts.index') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"> {{-- Lien vers la liste des films --}}
             Retour à la liste
         </a>

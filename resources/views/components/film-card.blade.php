@@ -1,9 +1,7 @@
 @props(['film'])
 
-{{-- Carte de film - Votre design HTML personnalisé --}}
 <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col h-full">
 
-    {{-- Image --}}
     @if($film->media)
         <img src="{{ $film->media }}"
              alt="{{ $film->titre }}"
@@ -14,7 +12,6 @@
         </div>
     @endif
 
-    {{-- Contenu --}}
     <div class="p-5 flex flex-col flex-1">
 
         <h3 class="text-xl font-bold text-gray-900 mb-3">
@@ -31,10 +28,8 @@
             <p class="font-bold">Note : {{ $film->note }}/5</p>
         </div>
 
-        {{-- Boutons sécurisés --}}
         <div class="flex gap-2">
 
-            {{-- Voir : Seulement si connecté --}}
             @auth
                 <a href="{{ route('films.show', $film->id) }}"
                    class="flex-1 text-center bg-blue-600 text-white py-2.5 rounded hover:bg-blue-700 transition font-medium">

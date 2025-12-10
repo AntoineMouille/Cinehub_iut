@@ -21,7 +21,6 @@ class RoleMiddleware
 
         $user = Auth::user();
 
-        // Si l'utilisateur a l'un des rôles demandés OU est 'admin' (Super Admin)
         if (in_array($user->role, $roles) || $user->role === 'admin') {
             return $next($request);
         }
