@@ -7,10 +7,6 @@
             <p ><a href="{{ url("/") }}">Accueil</a></p>
             <p ><a href="{{ url("/presentation") }}">Presentation</a></p>
             <p><a href="{{ url("/contact") }}">Contact</a></p>
-            <button
-                class="bg-(--color-secondary) hover:bg-(--color-secondary-hover) text-white font-bold py-2 px-4 rounded">
-                <a href="{{ url('/create') }}">nouveau film</a>
-            </button>
         </div>
     </div>
 
