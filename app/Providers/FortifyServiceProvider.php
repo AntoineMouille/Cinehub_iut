@@ -13,6 +13,8 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -44,6 +46,7 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
+
         Fortify::loginView(function () {
             return view('auth.login');
         });
@@ -55,6 +58,12 @@ class FortifyServiceProvider extends ServiceProvider
         });
         Fortify::resetPasswordView(function ($request) {
             return view('auth.reset-password', ['request' => $request]);
+        });
+        Fortify::requestPasswordResetLinkView(function () {
+            return app(PasswordResetLinkController::class)->create();
+        });
+        Fortify::resetPasswordView(function ($request) {
+            return app(NewPasswordController::class)->create($request);
         });
 
     }
