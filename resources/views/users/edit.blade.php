@@ -30,7 +30,7 @@
             <label for="role" class="block text-sm font-medium text-gray-700 mb-1">Rôle</label>
             <select name="role"
                     class="w-full p-2 border border-gray-300 rounded focus:border-blue-500 focus:ring-blue-500 hover:bg-gray-50">
-                <option value="user" {{ $user->role == 'user' ? 'selected' : '' }}>Utilisateur</option>
+                <option value="user" {{ $user->role == 'users' ? 'selected' : '' }}>Utilisateur</option>
                 <option value="gestionnaire" {{ $user->role == 'gestionnaire' ? 'selected' : '' }}>Gestionnaire</option>
                 <option value="admin" {{ $user->role == 'admin' ? 'selected' : '' }}>Administrateur</option>
             </select>

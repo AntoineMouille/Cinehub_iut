@@ -11,15 +11,6 @@
         </div>
     @endif
 
-    {{-- Bouton d'ajout : Visible uniquement pour Gestionnaire/Admin --}}
-    @can('create', App\Models\Film::class)
-        <div class="mb-6 flex justify-end">
-            <a href="{{ route('films.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow">
-                + Ajouter un film
-            </a>
-        </div>
-    @endcan
-
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse ($films as $film)
             {{-- La logique de sécurité pour modifier/supprimer est gérée DANS le composant ci-dessous --}}

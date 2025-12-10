@@ -5,27 +5,27 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
     public function index()
     {
-        if (auth()->user()->role !== 'admin') {
-            abort(403);
-        }
+        if (auth()->user()->role !== 'admin') { abort(403); }
 
         $users = User::all();
+
+        // CORRECTION : On pointe vers le dossier 'users' (pluriel)
         return view('users.index', compact('users'));
     }
 
     public function create()
     {
         if (auth()->user()->role !== 'admin') { abort(403); }
+
+        // CORRECTION : On pointe vers le dossier 'users' (pluriel)
         return view('users.create');
     }
-
 
     public function store(Request $request)
     {
@@ -51,9 +51,10 @@ class UserController extends Controller
     public function edit(User $user)
     {
         if (auth()->user()->role !== 'admin') { abort(403); }
+
+        // CORRECTION : On pointe vers le dossier 'users' (pluriel)
         return view('users.edit', compact('user'));
     }
-
 
     public function update(Request $request, User $user)
     {
@@ -63,7 +64,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
             'role' => 'required|in:user,gestionnaire,admin',
-            'password' => 'nullable|string|min:8|confirmed', // Nullable car on n'est pas obligé de changer le mdp
+            'password' => 'nullable|string|min:8|confirmed',
         ]);
 
         $data = [
@@ -80,7 +81,6 @@ class UserController extends Controller
 
         return redirect()->route('users.index')->with('success', 'Utilisateur mis à jour.');
     }
-
 
     public function destroy(User $user)
     {
