@@ -1,7 +1,8 @@
+@include('components.head')
 <form method="POST" action="{{ route('password.store') }}">
     @csrf
 
-    <h1 class="text-xl font-semibold mb-4">Réinitialiser le mot de passe</h1>
+
 
     @if(session('status'))
         <div class="text-green-600 mb-4">{{ session('status') }}</div>
@@ -16,10 +17,14 @@
             </ul>
         </div>
     @endif
-
+    <body class="bg-(--color-primary)">
     {{-- Token caché --}}
     <input type="hidden" name="token" value="{{ old('token', $request->token ?? $request->route('token')) }}">
+    <div class="flex-grow flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white/90 backdrop-blur rounded-xl shadow-lg border border-gray-200 p-6">
 
+            <div class="p-4 sm:p-7">
+                <h1 class="text-xl font-semibold mb-4">Réinitialiser le mot de passe</h1>
     {{-- Email --}}
     <div class="mb-4">
         <label for="email" class="block mb-1">Adresse mail</label>
@@ -51,7 +56,11 @@
         @enderror
     </div>
 
-    <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded">
+    <button type="submit" class="bg-(--color-secondary) hover:bg-(--color-secondary-hover) text-white font-bold py-2 px-4 rounded w-autod">
         Réinitialiser mon mot de passe
     </button>
 </form>
+</div>
+
+</div>
+</div>

@@ -5,7 +5,7 @@
         <div class="w-full max-w-md bg-white/90 backdrop-blur rounded-xl shadow-lg border border-gray-200 p-6">
             <div class="p-4 sm:p-7">
                 <div class="text-center">
-                    <h1 class="block text-2xl font-bold text-(--color-back) dark:text-white">Inscription</h1>
+                    <h1 class="block text-2xl font-bold text-(--color-back) ">Inscription</h1>
                     <p class="mt-2 text-sm text-(--color-back) dark:text-neutral-400">
                         Déjà inscrit ?
                         <a class="text-(--color-secondary) underline"
@@ -21,7 +21,7 @@
                     <div class="grid gap-y-4">
                         <!-- Nom -->
                         <div>
-                            <label class="mb-3 dark:text-white" for="name">Nom</label>
+                            <label class="mb-3 " for="name">Nom</label>
                             <input id="nom" name="nom" type="text" value="{{ old('nom') }}" required
                                    class="hover:bg-(--color-text) w-full p-2 border border-gray-300 rounded" />
                             @error('nom')
@@ -32,7 +32,7 @@
                         <!-- Nom -->
 
                         <div>
-                            <label class="mb-3 dark:text-white" for="name">Prenom</label>
+                            <label class="mb-3 " for="name">Prenom</label>
                             <input id="prenom" name="prenom" type="text" value="{{ old('prenom') }}" required
                                    class="hover:bg-(--color-text) w-full p-2 border border-gray-300 rounded0" />
                             @error('prenom')
@@ -42,7 +42,7 @@
 
                         <!-- Email -->
                         <div>
-                            <label class="mb-3 dark:text-white" for="email">Adresse mail</label>
+                            <label class="mb-3 " for="email">Adresse mail</label>
                             <input id="email" name="email" type="email" value="{{ old('email') }}" required
                                    class="hover:bg-(--color-text) w-full p-2 border border-gray-300 rounded" />
                             @error('email')
@@ -52,7 +52,7 @@
 
                         <!-- Mot de passe -->
                         <div>
-                            <label class="mb-3 dark:text-white" for="password">Mot de passe</label>
+                            <label class="mb-3 " for="password">Mot de passe</label>
                             <input id="password" name="password" type="password" required
                                    class="hover:bg-(--color-text) w-full p-2 border border-gray-300 rounded" />
                             @error('password')
@@ -62,7 +62,7 @@
 
                         <!-- Confirmation -->
                         <div>
-                            <label class="mb-3 dark:text-white" for="password_confirmation">Confirmer le mot de passe</label>
+                            <label class="mb-3 " for="password_confirmation">Confirmer le mot de passe</label>
                             <input id="password_confirmation" name="password_confirmation" type="password" required
                                    class="hover:bg-(--color-text) w-full p-2 border border-gray-300 rounded" />
                         </div>
