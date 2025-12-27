@@ -5,89 +5,80 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules;
+use App\Http\Controllers\Controller; // Import important
 
 class UserController extends Controller
 {
     public function index()
     {
-        if (auth()->user()->role !== 'admin') { abort(403); }
-
         $users = User::all();
-
-        return view('users.index', compact('users'));
+        // Pointe vers resources/views/admin/users/index.blade.php
+        return view('admin.users.index', compact('users'));
     }
 
     public function create()
     {
-        if (auth()->user()->role !== 'admin') { abort(403); }
-
-        return view('users.create');
+        return view('admin.users.create');
     }
 
     public function store(Request $request)
     {
-        if (auth()->user()->role !== 'admin') { abort(403); }
-
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-            'role' => 'required|in:user,gestionnaire,admin',
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
         User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => $request->role,
+            'role' => $request->role ?? 'user', // Ajoute 'role' dans ton modèle User (fillable)
         ]);
 
-        return redirect()->route('users.index')->with('success', 'Utilisateur créé avec succès.');
+        return redirect()->route('admin.users.index')
+            ->with('success', 'Utilisateur créé.');
     }
 
-    public function edit(User $user)
+    public function edit($id)
     {
-        if (auth()->user()->role !== 'admin') { abort(403); }
-
-        return view('users.edit', compact('user'));
+        $user = User::findOrFail($id);
+        return view('admin.users.edit', compact('user'));
     }
 
-    public function update(Request $request, User $user)
+    public function update(Request $request, $id)
     {
-        if (auth()->user()->role !== 'admin') { abort(403); }
+        $user = User::findOrFail($id);
 
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
-            'role' => 'required|in:user,gestionnaire,admin',
-            'password' => 'nullable|string|min:8|confirmed',
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email,'.$id],
         ]);
 
-        $data = [
-            'name' => $request->name,
-            'email' => $request->email,
-            'role' => $request->role,
-        ];
+        $user->name = $request->name;
+        $user->email = $request->email;
+        if($request->has('role')) {
+            $user->role = $request->role;
+        }
 
         if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
+            $request->validate(['password' => ['confirmed', Rules\Password::defaults()]]);
+            $user->password = Hash::make($request->password);
         }
 
-        $user->update($data);
+        $user->save();
 
-        return redirect()->route('users.index')->with('success', 'Utilisateur mis à jour.');
+        return redirect()->route('admin.users.index')
+            ->with('success', 'Utilisateur mis à jour.');
     }
 
-    public function destroy(User $user)
+    public function destroy($id)
     {
-        if (auth()->user()->role !== 'admin') { abort(403); }
-
-        if ($user->id === auth()->id()) {
-            return back()->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
-        }
-
+        $user = User::findOrFail($id);
         $user->delete();
-        return redirect()->route('users.index')->with('success', 'Utilisateur supprimé.');
+
+        return redirect()->route('admin.users.index')
+            ->with('success', 'Utilisateur supprimé.');
     }
 }

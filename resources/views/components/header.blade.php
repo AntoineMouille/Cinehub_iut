@@ -8,11 +8,12 @@
             <p><a href="{{ url("/presentation") }}" class="hover:text-gray-300 transition">Presentation</a></p>
             <p><a href="{{ url("/contact") }}" class="hover:text-gray-300 transition">Contact</a></p>
 
-            {{-- Lien Admin intégré ici, "comme les autres" mais avec une petite distinction --}}
+            {{-- Lien Admin intégré ici, mis à jour vers la route préfixée --}}
             @auth
                 @if(Auth::user()->role === 'admin')
                     <p>
-                        <a href="{{ route('users.index') }}" class="text-red-400 hover:text-red-300 font-bold flex items-center gap-1 transition">
+                        {{-- Modification ici : route('admin.users.index') --}}
+                        <a href="{{ route('admin.users.index') }}" class="text-red-400 hover:text-red-300 font-bold flex items-center gap-1 transition">
                             <i class="fas fa-users-cog"></i> Admin
                         </a>
                     </p>
