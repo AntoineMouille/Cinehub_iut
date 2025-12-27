@@ -2,8 +2,19 @@
 
 <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col h-full">
 
-    @if($film->medias->isNotEmpty())
-        <img src="{{ $film->medias->first()->url }}"
+    @php
+        $poster = $film->medias->first(fn($m) => str_contains($m->type, 'image'));
+
+        $url = null;
+        if ($poster) {
+            $url = str_starts_with($poster->url, 'http')
+                   ? $poster->url
+                   : asset('storage/' . $poster->url);
+        }
+    @endphp
+
+    @if($url)
+        <img src="{{ $url }}"
              alt="{{ $film->titre }}"
              class="w-full h-48 object-cover">
     @else
