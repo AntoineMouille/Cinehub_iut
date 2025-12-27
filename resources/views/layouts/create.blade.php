@@ -1,9 +1,11 @@
 @include('components.head')
 
+<body class="bg-(--color-back) text-(--color-text) transition-colors duration-300">
+
 <div class="max-w-xl mx-auto mt-10 shadow-xl rounded-lg border border-gray-200 overflow-hidden">
 
     <div class="bg-(--color-back) p-6">
-        <h1 class="text-3xl font-extrabold text-white text-center">Création de film</h1>
+        <h1 class="text-3xl font-extrabold text-(--color-text) text-center">Création de film</h1>
     </div>
 
     <form method="POST" action="VOTRE_ROUTE_STORE_ICI" class="p-8 bg-white flex flex-col space-y-5">
@@ -59,3 +61,5 @@
 
     </form>
 </div>
+
+</body>

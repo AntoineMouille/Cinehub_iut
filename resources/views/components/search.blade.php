@@ -1,4 +1,4 @@
-<div class="bg-gray-100 py-4 shadow-md mb-8">
+<div class="bg-(--color-back) py-4 shadow-md mb-8 transition-colors duration-300">
 
     <div class="flex max-w-4xl mx-auto px-4 gap-4 items-center">
 
@@ -11,7 +11,7 @@
                 id="search"
                 placeholder="Recherche du titre de film"
                 value="{{ $search ?? '' }}"
-                class="w-full rounded-l-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
+                class="w-full rounded-l-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2 text-gray-900 bg-white"
             >
 
             <button

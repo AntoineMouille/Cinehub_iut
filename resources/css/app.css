@@ -13,8 +13,18 @@
     --color-secondary: #3F5A64;
     --color-secondary-hover: #476f7c;
     --color-accent: #7D73A5;
-    --color-text: #6e6d6d;
+    --color-text: #ffffff;
 }
+
+:root.light {
+    --color-back: #f3f4f6;
+    --color-primary: #100f0b;
+    --color-secondary: #4b6b75;
+    --color-secondary-hover: #3F5A64;
+    --color-accent: #7D73A5;
+    --color-text: #1f2937;
+}
+
 #user-menu {
     display: none;
 }
