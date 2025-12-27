@@ -3,9 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\ProfilController;
-use App\Http\Controllers\MediaController;
 
 
 Route::get('/', [FilmController::class, 'index'])->name('layouts.index');
@@ -14,7 +13,6 @@ Route::get('/presentation', function () { return view('layouts.presentation'); }
 
 Route::middleware(['auth'])->group(function () {
 
-    // Gestion du PROFIL (Soi-même)
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
@@ -22,6 +20,8 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/profil', [ProfilController::class, 'destroy'])->name('profil.destroy');
 
     Route::get('/films/{id}', [FilmController::class, 'show'])->name('films.show');
+
+    Route::get('/acteurs/{id}', [ActeurController::class, 'show'])->name('acteurs.show');
 });
 
 Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
@@ -41,8 +41,3 @@ Route::middleware(['auth', 'role:admin'])
     });
 
 require __DIR__.'/auth.php';
-
-Route::middleware(['auth'])->prefix('medias') ->group(function () {
-    Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
-    Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
-});
