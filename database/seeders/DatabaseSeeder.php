@@ -45,7 +45,19 @@ class DatabaseSeeder extends Seeder {
             'password' => bcrypt('password'),
         ]);
 
-        $this->call(FilmSeeder::class);
+        //Les données
+        $this->call([
+            GenreSeeder::class,
+            ActeurSeeder::class,
+            FilmSeeder::class,
+        ]);
+
+        //Les relations
+        $this->call([
+            FilmGenreSeeder::class,
+            ParticipeSeeder::class,
+            MediaSeeder::class,
+        ]);
 
         //Prendre les filsm
         $films = Film::all();
@@ -68,11 +80,9 @@ class DatabaseSeeder extends Seeder {
         foreach ($films as $film) {
             Commentaire::factory(3)->create([
                 'film_id' => $film->id, // On lie le commentaire au film actuel
-                'user_id' => $admin->id,  // On         $this->call(MediaSeeder::class);lie le commentaire à l'utilisateur admin
+                'user_id' => $admin->id,  // On lie le commentaire à l'utilisateur admin
             ]);
         }
-
-        $this->call(MediaSeeder::class);
 
     }
 }
