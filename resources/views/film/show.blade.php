@@ -50,9 +50,58 @@
             <p class="text-(--color-text) italic mb-8">Aucun acteur renseigné pour ce film.</p>
         @endif
 
-        <a href="{{ route('layouts.index') }}" class="inline-block bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition">
-            Retour à la liste
-        </a>
+        <h2 class="text-xl font-semibold mb-4 text-(--color-text)">Commentaires</h2>
+
+        {{-- Liste des commentaires validés --}}
+        <div class="mb-8">
+            @php
+                $commentairesValides = $film->commentaires()->where('statut', 'validé')->latest()->get();
+            @endphp
+
+            @forelse($commentairesValides as $commentaire)
+                <x-commentaire-card :commentaire="$commentaire" />
+            @empty
+                <p class="text-(--color-text) italic">Aucun commentaire pour le moment.</p>
+            @endforelse
+        </div>
+
+        {{-- Formulaire d'ajout de commentaire --}}
+        @auth
+            <div class="bg-(--color-back) border border-(--color-text) p-6 rounded-lg">
+                <h3 class="text-lg font-bold mb-4 text-(--color-text)">Laisser un commentaire</h3>
+
+                <form action="{{ route('commentaires.store', $film->id) }}" method="POST">
+                    @csrf
+
+                    <div class="mb-4">
+                        <label for="note" class="block text-sm font-medium text-(--color-text) mb-1">Note (/5)</label>
+                        <input type="number" name="note" id="note" min="0" max="5" step="0.5" required
+                               class="w-full p-2 border border-gray-300 rounded focus:border-blue-500 focus:ring-blue-500 bg-white text-gray-900">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="content" class="block text-sm font-medium text-(--color-text) mb-1">Votre avis</label>
+                        <textarea name="content" id="content" rows="3" required
+                                  class="w-full p-2 border border-gray-300 rounded focus:border-blue-500 focus:ring-blue-500 bg-white text-gray-900"></textarea>
+                    </div>
+
+                    <button type="submit" class="bg-(--color-secondary) hover:bg-(--color-secondary-hover) text-white font-bold py-2 px-4 rounded transition">
+                        Envoyer
+                    </button>
+                </form>
+            </div>
+        @else
+            <div class="bg-gray-100 p-4 rounded text-center border border-gray-300">
+                <p class="text-gray-700">Vous devez être connecté pour laisser un commentaire.</p>
+                <a href="{{ route('login') }}" class="text-blue-600 hover:underline font-bold">Se connecter</a>
+            </div>
+        @endauth
+
+        <div class="mt-8">
+            <a href="{{ route('layouts.index') }}" class="inline-block bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition">
+                Retour à la liste
+            </a>
+        </div>
     </div>
 </div>
 @endsection
