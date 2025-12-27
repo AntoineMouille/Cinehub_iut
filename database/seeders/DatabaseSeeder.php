@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Film;
 use App\Models\Commentaire;
+use App\Models\Media;
 
 class DatabaseSeeder extends Seeder {
     /**
@@ -67,9 +68,11 @@ class DatabaseSeeder extends Seeder {
         foreach ($films as $film) {
             Commentaire::factory(3)->create([
                 'film_id' => $film->id, // On lie le commentaire au film actuel
-                'user_id' => $admin->id,  // On lie le commentaire à l'utilisateur admin
+                'user_id' => $admin->id,  // On         $this->call(MediaSeeder::class);lie le commentaire à l'utilisateur admin
             ]);
         }
+
+        $this->call(MediaSeeder::class);
 
     }
 }

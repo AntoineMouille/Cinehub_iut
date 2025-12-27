@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Film extends Model
 {
@@ -15,7 +16,7 @@ class Film extends Model
         'titre',
         'date_sortie',
         'synopsis',
-        'media',
+
         'duree',
         'note',
         'created_at',
@@ -27,4 +28,16 @@ class Film extends Model
         'note' => 'float',
         'duree' => 'integer',
     ];
+
+    //Film peut avoir plusieur media
+    public function medias() : HasMany
+    {
+        return $this->hasMany(Media::class);
+    }
+
+    public function commentaire() : HasMany
+    {
+        return $this->hasMany(Commentaire::class);
+    }
+
 }

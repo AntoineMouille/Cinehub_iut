@@ -2,8 +2,8 @@
 
 <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col h-full">
 
-    @if($film->media)
-        <img src="{{ $film->media }}"
+    @if($film->medias->isNotEmpty())
+        <img src="{{ $film->medias->first()->url }}"
              alt="{{ $film->titre }}"
              class="w-full h-48 object-cover">
     @else
