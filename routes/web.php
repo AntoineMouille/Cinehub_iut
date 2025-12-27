@@ -5,6 +5,7 @@ use App\Http\Controllers\FilmController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\Auth\ProfilController;
+use App\Http\Controllers\MediaController;
 
 
 Route::get('/', [FilmController::class, 'index'])->name('layouts.index');
@@ -40,3 +41,8 @@ Route::middleware(['auth', 'role:admin'])
     });
 
 require __DIR__.'/auth.php';
+
+Route::middleware(['auth'])->prefix('medias') ->group(function () {
+    Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
+    Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
+});
