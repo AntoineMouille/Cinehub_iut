@@ -1,5 +1,5 @@
 @include('components.head')
-<header class="bg-(--color-back) bg-opacity-80 text-white p-4 flex items-center justify-between">
+<header class="bg-[#100f0b] bg-opacity-80 text-[#f1f1f1] p-4 flex items-center justify-between">
 
     <div class="flex items-center gap-8">
         <h1 class="text-3xl"><a href="{{ url("/") }}">CinéHub</a></h1>
@@ -23,7 +23,10 @@
     </div>
 
     <div class="flex items-center gap-4">
-        {{-- L'ancien bouton Admin a été déplacé plus haut --}}
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-700 transition focus:outline-none" aria-label="Changer le thème">
+            <i class="fas fa-sun text-yellow-400 hidden" id="theme-toggle-light-icon"></i>
+            <i class="fas fa-moon text-gray-300 hidden" id="theme-toggle-dark-icon"></i>
+        </button>
     </div>
 
     @guest()

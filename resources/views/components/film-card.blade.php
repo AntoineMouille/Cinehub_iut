@@ -1,6 +1,6 @@
 @props(['film'])
 
-<div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col h-full">
+<div class="bg-(--color-back) border border-(--color-text) rounded-lg shadow-md overflow-hidden flex flex-col h-full">
 
     @php
         $poster = $film->medias->first(fn($m) => str_contains($m->type, 'image'));
@@ -23,13 +23,13 @@
 
     <div class="p-5 flex flex-col flex-1">
 
-        <h3 class="text-xl font-bold text-gray-900 mb-3">{{ $film->titre }}</h3>
+        <h3 class="text-xl font-bold text-(--color-text) mb-3">{{ $film->titre }}</h3>
 
-        <p class="text-gray-700 text-sm mb-4 flex-1">
+        <p class="text-(--color-text) text-sm mb-4 flex-1">
             {{ $film->synopsis }}
         </p>
 
-        <div class="text-sm text-gray-900 mb-4 space-y-1">
+        <div class="text-sm text-(--color-text) mb-4 space-y-1">
             <p>Sortie : {{ $film->date_sortie->format('d/m/Y') }}</p>
             <p>Durée : {{ $film->duree }} min</p>
             <p class="font-bold">Note : {{ $film->note }}/5</p>
