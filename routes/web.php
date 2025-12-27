@@ -5,6 +5,7 @@ use App\Http\Controllers\FilmController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\ProfilController;
+use App\Http\Controllers\CommentaireController;
 
 
 Route::get('/', [FilmController::class, 'index'])->name('layouts.index');
@@ -22,6 +23,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/films/{id}', [FilmController::class, 'show'])->name('films.show');
 
     Route::get('/acteurs/{id}', [ActeurController::class, 'show'])->name('acteurs.show');
+
+    // Commentaires
+    Route::post('/films/{id}/commentaires', [CommentaireController::class, 'store'])->name('commentaires.store');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])->name('commentaires.destroy');
 });
 
 Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
@@ -30,6 +36,10 @@ Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
     Route::get('/films/{id}/edit', [FilmController::class, 'edit'])->name('films.edit');
     Route::put('/films/{id}', [FilmController::class, 'update'])->name('films.update');
     Route::delete('/films/{id}', [FilmController::class, 'destroy'])->name('films.destroy');
+
+    // Administration des commentaires
+    Route::get('/admin/commentaires', [CommentaireController::class, 'indexAdmin'])->name('admin.commentaires.index');
+    Route::patch('/admin/commentaires/{commentaire}/valider', [CommentaireController::class, 'valider'])->name('admin.commentaires.valider');
 });
 
 

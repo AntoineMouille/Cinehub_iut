@@ -10,13 +10,22 @@
 
             {{-- Lien Admin intégré ici, mis à jour vers la route préfixée --}}
             @auth
-                @if(Auth::user()->role === 'admin')
-                    <p>
-                        {{-- Modification ici : route('admin.users.index') --}}
-                        <a href="{{ route('admin.users.index') }}" class="text-red-400 hover:text-red-300 font-bold flex items-center gap-1 transition">
-                            <i class="fas fa-users-cog"></i> Admin
-                        </a>
-                    </p>
+                @if(Auth::user()->role === 'admin' || Auth::user()->role === 'gestionnaire')
+                    <div class="flex gap-4">
+                        @if(Auth::user()->role === 'admin')
+                        <p>
+                            {{-- Modification ici : route('admin.users.index') --}}
+                            <a href="{{ route('admin.users.index') }}" class="text-red-400 hover:text-red-300 font-bold flex items-center gap-1 transition">
+                                <i class="fas fa-users-cog"></i> Utilisateurs
+                            </a>
+                        </p>
+                        @endif
+                        <p>
+                            <a href="{{ route('admin.commentaires.index') }}" class="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-1 transition">
+                                <i class="fas fa-comments"></i> Modération
+                            </a>
+                        </p>
+                    </div>
                 @endif
             @endauth
         </div>

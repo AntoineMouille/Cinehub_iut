@@ -17,6 +17,9 @@ class ProfilController {
     public function show(Request $request) {
         $user = $request->user();
 
+        // Charger les commentaires et les films associés
+        $user->load(['commentaires.film']);
+
         Log::info('Profile accessed', [
             'user_id' => $user->id,
             'ip' => $request->ip(),

@@ -37,7 +37,7 @@ class Film extends Model
         return $this->hasMany(Media::class);
     }
 
-    public function commentaire() : HasMany
+    public function commentaires() : HasMany
     {
         return $this->hasMany(Commentaire::class);
     }
