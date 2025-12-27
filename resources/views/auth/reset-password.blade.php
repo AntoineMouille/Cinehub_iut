@@ -8,15 +8,7 @@
         <div class="text-green-600 mb-4">{{ session('status') }}</div>
     @endif
 
-    @if($errors->any())
-        <div class="text-red-600 mb-4">
-            <ul class="list-disc pl-5">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+
     <body class="bg-(--color-primary)">
     {{-- Token caché --}}
     <input type="hidden" name="token" value="{{ old('token', $request->token ?? $request->route('token')) }}">

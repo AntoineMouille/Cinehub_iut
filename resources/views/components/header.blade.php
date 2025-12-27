@@ -26,15 +26,6 @@
         {{-- L'ancien bouton Admin a été déplacé plus haut --}}
     </div>
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
     @guest()
         <nav class="flex items-right gap-4">
             <a href="{{route('register')}}" class="px-3 py-2 rounded-md bg-(--color-secondary) hover:bg-(--color-secondary-hover)"><i class="fas fa-id-card"></i>
@@ -46,7 +37,7 @@
     @auth()
         <div class="relative">
             <a href="#user-menu" class="flex items-center gap-2 focus:outline-none">
-                <span>{{ Auth::user()->prenom }}</span>
+                <span>ↆ {{ Auth::user()->nom }}</span>
                 <i class="fa-solid fa-caret-down"></i>
             </a>
             <div id="user-menu" class="absolute right-0 mt-2 w-48 bg-(--color-back) border border-gray-200 rounded-md shadow-lg z-30">

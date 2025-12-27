@@ -26,8 +26,18 @@
                 <input type="email" id="email" name="email" value="{{ old('email', $profile->email) }}" class="hover:bg-(--color-text) w-full p-2 border border-gray-300 rounded" required>
             </div>
 
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li class="text-red-600">{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <div class="flex justify-end">
-                <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded">
+                <button type="submit" class="bg-(--color-secondary) hover:bg-(--color-secondary-hover) text-white font-bold py-2 px-4 rounded">
                     Enregistrer
                 </button>
             </div>

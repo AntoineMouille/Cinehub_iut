@@ -33,6 +33,7 @@ class CustomResetPasswordNotification extends Notification {
             ->line('Vous recevez cet email, car nous avons reçu une demande de réinitialisation de mot de passe pour votre compte.')
             ->action('Réinitialiser mon mot de passe', $url)
             ->line('Ce lien est valable 60 minutes.')
-            ->line('Si vous n’avez pas fait cette demande, ignorez simplement cet email.');
+            ->line('Si vous n’avez pas fait cette demande, ignorez simplement cet email.')
+            ->line('La team PCP');
     }
 }
