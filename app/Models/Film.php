@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
 
 class Film extends Model
 {
@@ -38,6 +40,19 @@ class Film extends Model
     public function commentaire() : HasMany
     {
         return $this->hasMany(Commentaire::class);
+    }
+
+    public function genres(): BelongsToMany
+    {
+        return $this->belongsToMany(Genre::class, 'film_genre');
+    }
+
+    public function acteurs(): BelongsToMany
+    {
+        return $this->belongsToMany(Acteur::class, 'participe')
+            ->using(Participe::class) // La table pivot
+            ->withPivot(['role', 'note']) // Les données supplémentaires
+            ->withTimestamps();
     }
 
 }
