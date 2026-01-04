@@ -18,20 +18,24 @@
 
 ## Qui fait quoi 
 
-| Auteur                  | Jalon | Ce qu'il a fait                                   |
-|-------------------------|-------|---------------------------------------------------|
-| Nessim                  | N°1   | Recherche des films grace a la barre de recherche |
-| Antoine                 | N°1   | Affichage de l'html et du css                     |
-| Ugo                     | N°1   | selon les préférences ou directives du cours      |
-| Tom                     | N°1   | Ajout de la base de donnes                        |
-| Nessim                  | N°2   | Creation de la partie modifier du film            |
-| Antoine                 | N°2   | Creation de la partie supp et cree                |
-| Ugo                     | N°2   | Creation de la partie detail                      |
-| Tom                     | N°2   | Creation de la partie index                       |
-| Nessim                  | N°3   |                                                   |
-| Antoine                 | N°3   |                                                   |
-| Ugo                     | N°3   |                                                   |
-| Tom                     | N°3   |                                                   |
+| Auteur                  | Jalon | Ce qu'il a fait                                              |
+|-------------------------|-------|--------------------------------------------------------------|
+| Nessim                  | N°1   | Recherche des films grace a la barre de recherche            |
+| Antoine                 | N°1   | Affichage de l'html et du css                                |
+| Ugo                     | N°1   | selon les préférences ou directives du cours                 |
+| Tom                     | N°1   | Ajout de la base de donnes                                   |
+| Nessim                  | N°2   | Creation de la partie modifier du film                       |
+| Antoine                 | N°2   | Creation de la partie supp et cree                           |
+| Ugo                     | N°2   | Creation de la partie detail                                 |
+| Tom                     | N°2   | Creation de la partie index                                  |
+| Nessim                  | N°3   | Création de la page de gestions d'utilisateur                |
+| Antoine                 | N°3   | Création et gestion du mot de pass oublié                    |
+| Ugo                     | N°3   | Création et gestion des login                                |
+| Tom                     | N°3   | Gestion des affichage de l'accueil selon le role             |
+| Nessim                  | N°4   | Création du CRUD pour les acteurs/genres                     |
+| Antoine                 | N°4   | Création de la partie média                                  |
+| Ugo                     | N°4   | Création de la partie commentaire et ajout du mode jour/nuit |
+| Tom                     | N°4   | Mise à jour de la base de données                            |
 
 ---
 

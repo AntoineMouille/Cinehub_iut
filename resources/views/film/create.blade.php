@@ -5,8 +5,7 @@
     <div class="bg-(--color-back) p-6">
         <h1 class="text-3xl font-extrabold text-white text-center">Création de film</h1>
     </div>
-
-    <form method="POST" class="p-8 flex flex-col space-y-5" action="{{ route("films.store") }}">
+    <form method="POST" class="p-8 flex flex-col space-y-5" action="{{ route('films.store') }}" enctype="multipart/form-data">
         @csrf
 
         <div>
@@ -39,8 +38,6 @@
 
         <div class="border-t pt-4">
             <label class="block text-lg font-semibold text-gray-800 mb-3">Casting (5 choix max)</label>
-            <p class="text-xs text-gray-500 mb-3">Laissez vide si vous n'avez pas besoin de toutes les lignes.</p>
-
             <div class="space-y-3">
                 @for ($i = 0; $i < 5; $i++)
                     <div class="flex flex-col sm:flex-row gap-2 p-2 bg-gray-50 rounded border border-gray-200">
@@ -63,7 +60,7 @@
             </div>
         </div>
 
-         <div>
+        <div>
             <label for="note" class="block text-sm font-medium text-gray-700 mb-1">Note Film (/5)</label>
             <input type="number" name="note" id="note" required min="0" max="5" step="0.1" class="w-full p-2 border border-gray-300 rounded"/>
         </div>
@@ -73,9 +70,28 @@
             <textarea name="synopsis" id="synopsis" rows="4" class="w-full p-2 border border-gray-300 rounded"></textarea>
         </div>
 
-        <div>
-            <label for="media" class="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
-            <input type="url" name="media" id="media" class="w-full p-2 border border-gray-300 rounded"/>
+        <hr class="border-gray-200 my-2">
+
+        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+            <h3 class="text-md font-bold text-blue-800 mb-3">Ajouter un média (Affiche, Vidéo...)</h3>
+
+            <div class="mb-3">
+                <label for="file" class="block text-sm font-semibold text-gray-700 mb-2">Choisir un fichier local</label>
+                <input type="file" name="file" id="file"
+                       accept=".jpg,.jpeg,.png,.gif,.mp4,.mp3,.mov,.avi,.pdf"
+                       class="block w-full text-sm text-gray-500
+                              file:mr-4 file:py-2 file:px-4
+                              file:rounded-md file:border-0
+                              file:text-sm file:font-semibold
+                              file:bg-blue-600 file:text-white
+                              hover:file:bg-blue-700 cursor-pointer
+                              bg-white rounded border border-gray-300 shadow-sm" />
+            </div>
+
+            <div>
+                <label for="media" class="block text-sm font-medium text-gray-700 mb-1">OU URL externe (YouTube, Image web...)</label>
+                <input type="url" name="media_url" id="media" class="w-full p-2 border border-gray-300 rounded bg-white" placeholder="https://..."/>
+            </div>
         </div>
 
         <div class="flex justify-between space-x-4 pt-4">
