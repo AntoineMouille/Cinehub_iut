@@ -16,7 +16,7 @@ class MediaController extends Controller
         $request->validate([
             'file' => 'required|file|mimes:jpg,jpeg,png,gif,mp4,mp3,mov,avi,pdf|max:20480', // 20MB max
             'description' => 'nullable|string',
-            'film_id' => 'required|exists:films,id',
+            'film_id' => 'required|exists:film,id',
         ], [
             'file.mimes' => 'Le fichier doit être une image, une vidéo, un audio ou un PDF.',
             'file.max' => 'Le fichier ne doit pas dépasser 20MB.',
